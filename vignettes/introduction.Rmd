@@ -1,0 +1,41 @@
+---
+title: "introduction"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{introduction}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(ecosanctuary)
+```
+
+## Exam Paper with One Question per Page
+
+```{r, eval=FALSE}
+library(tidyverse)
+library(here)
+
+index_file <- "question-index.csv"
+validate_question_bank(index_file)
+
+setwd(here::here("inst", "extdata"))
+build_quiz(
+  index_file = index_file,
+  ids = c("example-choice", "example-multichoice"),
+  generated_dir = here("generated"),
+  output_dir = here("output"),
+  question_per_page = TRUE,
+  cover_page = "PDF",
+  cover_file = here::here("inst", "extdata", "monash-exam-cover.pdf")
+)
+```
+

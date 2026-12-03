@@ -1,0 +1,22 @@
+---
+title: "Diving Deeper into Data Exploration"
+unit-codes: "ETC5521"
+semester: "Semester Two 2026"
+exam-type: "Mid-semester"
+faculty: "Faculty of Business & Economics"
+duration: "1 hour 30 minutes"
+questions: 11
+marks: 25
+solution: false            # true: adds " SOLUTION" to the cover and shows solution blocks
+logo-file: "monash-logo.png"    # official logo file; delete this line for a text placeholder
+mainfont: "Fira Sans"
+# notes: "Optional: override the first rule (e.g. calculator / notes policy)."
+format:
+  typst:
+    keep-typ: false
+    template-partials:
+      - typst-template.typ
+      - typst-show.typ
+---
+
+

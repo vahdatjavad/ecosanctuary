@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="category">
+<questiontext format="html">
+<text><![CDATA[
+
+]]></text>
+</questiontext>
+
+<category><text>$course$/Question bank</text></category>
+</question>
+
+<question type="cloze">
+<questiontext format="html">
+<text><![CDATA[
+
+<p>Which function calculates an arithmetic mean?</p>
+<p><strong>Answer:</strong> {1:MULTICHOICE:%100%mean()#~%0%plot()#~%0%read.csv()#}</p>
+]]></text>
+</questiontext>
+
+<name><text>Q1: Choose an R function</text></name>
+</question>
+
+<question type="cloze">
+<questiontext format="html">
+<text><![CDATA[
+
+<p>Which names are dplyr verbs used to subset a data frame? Select all that apply.</p>
+<p><strong>Answer:</strong> {1:MULTIRESPONSE:%100%filter#~%100%select#~%0%lm#~%0%hist#}</p>
+]]></text>
+</questiontext>
+
+<name><text>Q2: Select data frame verbs</text></name>
+</question>
+</quiz>
