@@ -143,10 +143,14 @@
 #'   `output` next to the index.
 #' @param render If `FALSE`, create and validate sources without running
 #'   Quarto, Pandoc, or LaTeX.
-#' @param cover_page None no cover page will be added. When PDF, pre-created page will be added.
-#' @param cover_file  File path to the PDF file
-#' @param question_per_page Logical. If `TRUE`, start each question
-#'   on a new page in the PDF documents. Defaults to `FALSE`.
+#' @param cover_page `"None"` (the default) adds no cover page. `"PDF"` puts
+#'   the PDF given in `cover_file` in front of the student and teacher PDFs.
+#'   Combining PDFs needs the qpdf package.
+#' @param cover_file Path to the cover PDF, required when
+#'   `cover_page = "PDF"`. Make one with [build_cover_page()], with or without
+#'   a logo, or use any existing PDF.
+#' @param question_per_page If `TRUE`, start each question on a new page in
+#'   the student and teacher PDFs. HTML and Moodle output are unchanged.
 #'
 #' @return Invisibly, the selected rows of the question index.
 #' @export

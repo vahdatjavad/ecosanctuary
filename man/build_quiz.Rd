@@ -80,12 +80,16 @@ neither is supplied.}
 \item{toc}{Whether generated student and teacher HTML/PDF documents should
 include a table of contents.}
 
-\item{cover_page}{None no cover page will be added. When PDF, pre-created page will be added.}
+\item{cover_page}{\code{"None"} (the default) adds no cover page. \code{"PDF"} puts
+the PDF given in \code{cover_file} in front of the student and teacher PDFs.
+Combining PDFs needs the qpdf package.}
 
-\item{cover_file}{File path to the PDF file}
+\item{cover_file}{Path to the cover PDF, required when
+\code{cover_page = "PDF"}. Make one with \code{\link[=build_cover_page]{build_cover_page()}}, with or without
+a logo, or use any existing PDF.}
 
-\item{question_per_page}{Logical. If \code{TRUE}, start each question
-on a new page in the PDF documents. Defaults to \code{FALSE}.}
+\item{question_per_page}{If \code{TRUE}, start each question on a new page in
+the student and teacher PDFs. HTML and Moodle output are unchanged.}
 }
 \value{
 Invisibly, the selected rows of the question index.

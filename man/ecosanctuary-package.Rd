@@ -28,5 +28,10 @@ Authors:
   \item Javad Vahdat Atashgah \email{82263273+vahdatjavad@users.noreply.github.com}
 }
 
+Other contributors:
+\itemize{
+  \item Thiyanga Talagala [contributor]
+}
+
 }
 \keyword{internal}

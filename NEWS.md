@@ -1,3 +1,13 @@
+# ecosanctuary (development version)
+
+* `build_quiz()` gains `question_per_page` to start each question on a new
+  page of the student and teacher PDFs, and `cover_page`/`cover_file` to put
+  a cover PDF in front of them (Thiyanga Talagala, #2).
+* New `build_cover_page()` renders an exam cover page with Quarto's Typst
+  engine. The logo is optional (`logo = FALSE`, `TRUE` for the Monash
+  University logo, or a path to your own image), and `cover_rules()` provides
+  generic or Monash rule sets.
+
 # ecosanctuary 0.1.0
 
 * Added a portable CSV question-index format and folder-to-index scaffolding.

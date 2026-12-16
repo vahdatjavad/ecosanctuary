@@ -1,9 +1,9 @@
-#show: doc => monash-exam(
+#show: doc => exam-cover(
 $if(title)$
   title: [$title$],
 $endif$
-$if(unit-codes)$
-  unit-codes: [$unit-codes$],
+$if(unit-code)$
+  unit-code: [$unit-code$],
 $endif$
 $if(semester)$
   semester: [$semester$],
@@ -18,19 +18,25 @@ $if(duration)$
   duration: [$duration$],
 $endif$
 $if(questions)$
-  questions: $questions$,
+  questions: [$questions$],
 $endif$
 $if(marks)$
-  marks: $marks$,
+  marks: [$marks$],
 $endif$
 $if(solution)$
-  solution: $solution$,
+  solution: true,
 $endif$
 $if(logo-file)$
   logo: "$logo-file$",
 $endif$
 $if(mainfont)$
   font: "$mainfont$",
+$endif$
+$if(rules)$
+  rules: ($for(rules)$[$rules$], $endfor$),
+$endif$
+$if(id-prompt)$
+  id-prompt: [$id-prompt$],
 $endif$
   doc,
 )

@@ -15,6 +15,10 @@ reference:
   - read_question_index
   - create_question_index
   - example_question_index
+- title: Exam cover pages
+  contents:
+  - build_cover_page
+  - cover_rules
 - title: Validate and select
   contents:
   - validate_question_bank

@@ -159,3 +159,62 @@ test_that("answer controls adapt to student and teacher roles", {
   expect_match(teacher_choice, "checked disabled", fixed = TRUE)
   expect_match(teacher_number, "quiz-answer-key", fixed = TRUE)
 })
+
+test_that("question_per_page adds page breaks to PDF wrappers only", {
+  root <- tempfile("quiz-per-page-")
+  dir.create(root)
+  build_args <- list(
+    index_file = example_question_index(),
+    ids = c("example-choice", "example-numeric"),
+    output_dir = file.path(root, "output"),
+    render = FALSE
+  )
+  do.call(build_quiz, c(build_args, list(
+    generated_dir = file.path(root, "on"), question_per_page = TRUE
+  )))
+  do.call(build_quiz, c(build_args, list(
+    generated_dir = file.path(root, "off")
+  )))
+
+  count_breaks <- function(path) sum(readLines(path) == "\\newpage")
+  expect_equal(count_breaks(file.path(root, "on", "quiz-student.qmd")), 2L)
+  expect_equal(count_breaks(file.path(root, "on", "quiz-teacher.qmd")), 2L)
+  expect_equal(count_breaks(file.path(root, "on", "quiz-moodle.Rmd")), 0L)
+  expect_equal(count_breaks(file.path(root, "off", "quiz-student.qmd")), 0L)
+  expect_error(
+    do.call(build_quiz, c(build_args, list(question_per_page = NA))),
+    "`question_per_page` must be `TRUE` or `FALSE`"
+  )
+})
+
+test_that("cover page options are validated", {
+  root <- tempfile("quiz-cover-")
+  dir.create(root)
+  build <- function(...) {
+    build_quiz(
+      index_file = example_question_index(),
+      ids = "example-numeric",
+      generated_dir = file.path(root, "generated"),
+      output_dir = file.path(root, "output"),
+      render = FALSE,
+      ...
+    )
+  }
+  not_pdf <- file.path(root, "cover.txt")
+  writeLines("x", not_pdf)
+
+  expect_error(build(cover_page = "PDF"), "`cover_file` must be supplied")
+  expect_error(
+    build(cover_page = "PDF", cover_file = file.path(root, "missing.pdf")),
+    "does not exist"
+  )
+  expect_error(
+    build(cover_page = "PDF", cover_file = not_pdf),
+    "must be a PDF file"
+  )
+  expect_error(
+    build(cover_file = not_pdf),
+    "can only be supplied when"
+  )
+  expect_error(build(cover_page = "Word"), "should be one of")
+})
