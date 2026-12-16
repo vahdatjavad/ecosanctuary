@@ -19,7 +19,10 @@ build_quiz(
   output_dir = NULL,
   render = TRUE,
   shuffle = FALSE,
-  toc = TRUE
+  toc = TRUE,
+  cover_page = c("None", "PDF"),
+  cover_file = NULL,
+  question_per_page = FALSE
 )
 
 build_question_bank(
@@ -36,7 +39,10 @@ build_question_bank(
   output_dir = NULL,
   render = TRUE,
   shuffle = FALSE,
-  toc = TRUE
+  toc = TRUE,
+  cover_page = c("None", "PDF"),
+  cover_file = NULL,
+  question_per_page = FALSE
 )
 }
 \arguments{
@@ -73,6 +79,13 @@ neither is supplied.}
 
 \item{toc}{Whether generated student and teacher HTML/PDF documents should
 include a table of contents.}
+
+\item{cover_page}{None no cover page will be added. When PDF, pre-created page will be added.}
+
+\item{cover_file}{File path to the PDF file}
+
+\item{question_per_page}{Logical. If \code{TRUE}, start each question
+on a new page in the PDF documents. Defaults to \code{FALSE}.}
 }
 \value{
 Invisibly, the selected rows of the question index.

@@ -1,0 +1,3 @@
+"question_number","id","file","title","topic","difficulty","marks","type"
+1,"example-choice","questions/example-choice.qmd","Choose an R function","R basics","easy",1,"singlechoice"
+2,"example-multichoice","questions/example-multichoice.qmd","Select data frame verbs","R basics","medium",2,"multichoice"

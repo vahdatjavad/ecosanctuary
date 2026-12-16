@@ -1,0 +1,73 @@
+---
+title: Question Bank Quiz
+subtitle: Teacher version · answers and worked solutions
+format-links: false
+format:
+  html:
+    theme: cosmo
+    css: /Library/Frameworks/R.framework/Versions/4.6/Resources/library/ecosanctuary/assets/quiz-bank.css
+    toc: true
+    toc-depth: 2.0
+    smooth-scroll: true
+    embed-resources: true
+  pdf:
+    documentclass: article
+    toc: true
+    geometry: margin=2.2cm
+---
+
+```{r}
+#| include: false
+Sys.setenv(ECOSANCTUARY_QUIZ_TARGET = "teacher")
+library(ecosanctuary)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
+
+::: {.quiz-intro}
+### Teacher version with answers and worked solutions
+
+**2 questions · 3 total marks**
+
+Correct choices are marked in green. Use the question index to find question IDs when preparing a selected quiz.
+:::
+
+\newpage
+<!-- question-id: example-choice -->
+
+:::: {.quiz-question}
+## 1. Choose an R function
+
+```{r example-choice-options, echo=FALSE}
+q_example_choice_options <- c("mean()", "plot()", "read.csv()")
+q_example_choice_answer <- "mean()"
+```
+
+Which function calculates an arithmetic mean?
+
+**Answer:** `r quiz_singlechoice(q_example_choice_answer, q_example_choice_options)`
+
+::: unilur-solution
+`mean()` calculates an arithmetic mean.
+:::
+::::
+
+\newpage
+<!-- question-id: example-multichoice -->
+
+:::: {.quiz-question}
+## 2. Select data frame verbs
+
+```{r example-multichoice-options, echo=FALSE}
+q_example_multichoice_options <- c("filter", "select", "lm", "hist")
+q_example_multichoice_answer <- c("filter", "select")
+```
+
+Which names are dplyr verbs used to subset a data frame? Select all that apply.
+
+**Answer:** `r quiz_multichoice(q_example_multichoice_answer, q_example_multichoice_options)`
+
+::: unilur-solution
+`filter()` subsets rows and `select()` subsets columns.
+:::
+::::
+
