@@ -87,6 +87,9 @@ output/
 └── selected-questions.csv
 ```
 
+With `cover_page = "PDF"`, `output/` also holds `cover.pdf`, a copy of the
+cover put in front of both PDFs.
+
 The student documents omit solution blocks and show blank answer controls. The
 teacher documents retain worked solutions and display correct answers. The
 HTML controls are for local practice only; they do not submit or store answers.

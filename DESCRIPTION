@@ -1,6 +1,6 @@
 Package: ecosanctuary
 Title: Build Reusable Quarto and Moodle Question Banks
-Version: 0.1.0
+Version: 0.1.0.9000
 Authors@R: c(
     person("Javad", "Vahdat Atashgah",
            email = "82263273+vahdatjavad@users.noreply.github.com",
@@ -11,7 +11,8 @@ Description: Tools for validating, selecting, assembling, and rendering
     reusable question banks. Question metadata are stored in a portable comma
     separated index, while questions are authored as Quarto or R Markdown
     fragments. A single selection can be rendered as a Moodle quiz, a student
-    practice document, and a teacher answer key.
+    practice document, and a teacher answer key, with optional exam cover
+    pages and one question per page for printed papers.
 License: MIT + file LICENSE
 URL: https://vahdatjavad.github.io/ecosanctuary/,
     https://github.com/vahdatjavad/ecosanctuary
