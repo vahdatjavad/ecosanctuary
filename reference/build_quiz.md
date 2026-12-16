@@ -23,7 +23,10 @@ build_quiz(
   output_dir = NULL,
   render = TRUE,
   shuffle = FALSE,
-  toc = TRUE
+  toc = TRUE,
+  cover_page = c("None", "PDF"),
+  cover_file = NULL,
+  question_per_page = FALSE
 )
 
 build_question_bank(
@@ -40,7 +43,10 @@ build_question_bank(
   output_dir = NULL,
   render = TRUE,
   shuffle = FALSE,
-  toc = TRUE
+  toc = TRUE,
+  cover_page = c("None", "PDF"),
+  cover_file = NULL,
+  question_per_page = FALSE
 )
 ```
 
@@ -108,6 +114,24 @@ build_question_bank(
 
   Whether generated student and teacher HTML/PDF documents should
   include a table of contents.
+
+- cover_page:
+
+  `"None"` (the default) adds no cover page. `"PDF"` puts the PDF given
+  in `cover_file` in front of the student and teacher PDFs. Combining
+  PDFs needs the qpdf package.
+
+- cover_file:
+
+  Path to the cover PDF, required when `cover_page = "PDF"`. Make one
+  with
+  [`build_cover_page()`](https://vahdatjavad.github.io/ecosanctuary/reference/build_cover_page.md),
+  with or without a logo, or use any existing PDF.
+
+- question_per_page:
+
+  If `TRUE`, start each question on a new page in the student and
+  teacher PDFs. HTML and Moodle output are unchanged.
 
 ## Value
 

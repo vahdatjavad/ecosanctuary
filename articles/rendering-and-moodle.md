@@ -78,6 +78,9 @@ The default build writes:
     ├── quiz-teacher.pdf
     └── selected-questions.csv
 
+With `cover_page = "PDF"`, `output/` also holds `cover.pdf`, a copy of
+the cover put in front of both PDFs.
+
 The student documents omit solution blocks and show blank answer
 controls. The teacher documents retain worked solutions and display
 correct answers. The HTML controls are for local practice only; they do
@@ -97,6 +100,73 @@ outputs, use:
 
 build_quiz(index_file = index_file, toc = FALSE)
 ```
+
+## Exam papers: one question per page and a cover page
+
+For a printed exam, start each question on a new page of the student and
+teacher PDFs with `question_per_page = TRUE`. HTML and Moodle output are
+not affected.
+
+To put a cover page in front of both PDFs, first make the cover with
+[`build_cover_page()`](https://vahdatjavad.github.io/ecosanctuary/reference/build_cover_page.md),
+then pass it to
+[`build_quiz()`](https://vahdatjavad.github.io/ecosanctuary/reference/build_quiz.md).
+The cover has no logo and uses institution-neutral rules unless you ask
+otherwise. A source-only build gives the number of questions and total
+marks to print on the cover:
+
+``` r
+
+selected <- build_quiz(index_file = index_file, ids = ids, render = FALSE)
+
+build_cover_page(
+  "cover.pdf",
+  title = "Diving Deeper into Data Exploration",
+  unit_code = "ETC5521",
+  semester = "Semester Two 2026",
+  exam_type = "Mid-semester exam",
+  duration = "1 hour 30 minutes",
+  questions = nrow(selected),
+  marks = sum(selected$marks)
+)
+
+build_quiz(
+  index_file = index_file,
+  ids = ids,
+  toc = FALSE,
+  question_per_page = TRUE,
+  cover_page = "PDF",
+  cover_file = "cover.pdf"
+)
+```
+
+The `logo` argument turns a logo on or off:
+
+- `logo = FALSE` (the default): no logo.
+- `logo = TRUE`: the Monash University logo shipped with the package.
+- `logo = "path/to/logo.png"`: your own PNG, JPEG, GIF or SVG image.
+
+For a Monash cover, combine the logo with the Monash rules:
+
+``` r
+
+build_cover_page(
+  "cover.pdf",
+  title = "Diving Deeper into Data Exploration",
+  unit_code = "ETC5521",
+  faculty = "Faculty of Business & Economics",
+  logo = TRUE,
+  rules = cover_rules("monash"),
+  id_prompt = "Write your Monash ID here:"
+)
+```
+
+Any field left as `NULL` is not printed, and `rules = NULL` leaves the
+rules out. Set `solution = TRUE` to print “SOLUTION” on a cover meant
+for markers. Rendering a cover needs Quarto 1.4 or later (it uses
+Quarto’s Typst engine, so LaTeX is not needed), and combining it with
+the quiz PDFs needs the qpdf package. `cover_file` can also be any PDF
+you made another way.
 
 The manifest records question number, ID, path, title, topic,
 difficulty, marks, type, and any extra index columns. Keep it with a

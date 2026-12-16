@@ -122,6 +122,13 @@ Pandoc, Moodle, or LaTeX.
 build_quiz(index_file = index_file, render = FALSE)
 ```
 
+For a printed exam, `question_per_page = TRUE` starts each question on a
+new page of the PDFs, and `cover_page = "PDF"` with `cover_file` puts a
+cover page in front of them.
+[`build_cover_page()`](https://vahdatjavad.github.io/ecosanctuary/reference/build_cover_page.md)
+makes that cover, with or without a logo; see
+[`vignette("rendering-and-moodle")`](https://vahdatjavad.github.io/ecosanctuary/articles/rendering-and-moodle.md).
+
 ## Use the interactive build script
 
 Copy `system.file("examples", "build-quiz.R", package = "ecosanctuary")`

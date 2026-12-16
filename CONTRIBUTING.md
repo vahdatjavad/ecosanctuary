@@ -25,5 +25,10 @@ or data package.
     changes.
 6.  Open a pull request explaining the change and its validation.
 
+Commit source files only. Do not commit build products or local caches
+such as `generated/`, `output/`, `.quarto/`, rendered PDFs or HTML, or
+`.DS_Store` files; `.gitignore` already excludes the usual ones. Keep
+each pull request to one change so it is easy to review.
+
 Generated `man/` and `NAMESPACE` files should be committed. Do not edit
 them by hand; change the roxygen comments and regenerate them.

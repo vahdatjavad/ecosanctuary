@@ -13,6 +13,13 @@
 - [`example_question_index()`](https://vahdatjavad.github.io/ecosanctuary/reference/example_question_index.md)
   : Path to the example question index
 
+## Exam cover pages
+
+- [`build_cover_page()`](https://vahdatjavad.github.io/ecosanctuary/reference/build_cover_page.md)
+  : Build an exam cover page
+- [`cover_rules()`](https://vahdatjavad.github.io/ecosanctuary/reference/cover_rules.md)
+  : Exam rules for a cover page
+
 ## Validate and select
 
 - [`validate_question_bank()`](https://vahdatjavad.github.io/ecosanctuary/reference/validate_question_bank.md)

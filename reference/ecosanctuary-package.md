@@ -29,3 +29,7 @@ Useful links:
 Authors:
 
 - Javad Vahdat Atashgah <82263273+vahdatjavad@users.noreply.github.com>
+
+Other contributors:
+
+- Thiyanga Talagala \[contributor\]
