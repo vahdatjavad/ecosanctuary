@@ -6,3 +6,9 @@
 *.tar.gz
 docs/
 inst/doc
+.DS_Store
+.quarto/
+/generated/
+/output/
+inst/extdata/generated/
+inst/extdata/output/
